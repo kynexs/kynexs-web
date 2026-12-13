@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import type { ContactField, ContactInput } from "@/types/contact";
 import {
   CONTACT_FIELDS,
@@ -68,6 +69,7 @@ export default function ContactForm() {
     setServerError("");
     try {
       await sendContact({ ...values, website: trap });
+      trackMetaEvent("Lead");
       setValues(EMPTY);
       setTouched({});
       setStatus("success");

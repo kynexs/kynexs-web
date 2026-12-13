@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter, Space_Grotesk } from "next/font/google";
+import MetaPixel from "@/components/common/meta-pixel";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/lib/config";
 
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
 
         <Toaster richColors position="top-right" />
+        <MetaPixel />
       </body>
     </html>
   );

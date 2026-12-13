@@ -23,6 +23,7 @@ import {
   registrationDetails,
   tournamentRules,
 } from "@/lib/config";
+import { trackMetaEvent } from "@/lib/meta-pixel";
 import { cn } from "@/lib/utils";
 import type { ReferralPartner } from "@/types/institute";
 import type {
@@ -257,6 +258,10 @@ export default function Onboarding({
           recaptchaToken,
         });
       }
+      trackMetaEvent("CompleteRegistration", {
+        content_name: isIndividual ? "individual" : "squad",
+        content_category: game,
+      });
       setStatus("idle");
       go(last);
     } catch (err) {
