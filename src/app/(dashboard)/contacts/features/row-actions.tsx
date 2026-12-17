@@ -40,6 +40,20 @@ export default function ContactRowActions({
   const [deletePending, startDeleteTransition] = useTransition();
   const isUnreplied = contact.status === "UNREPLIED";
 
+  const copyDetails = async () => {
+    const text = [
+      `Name: ${contact.name}`,
+      `Number: ${contact.phone?.trim() || "—"}`,
+      `Message: ${contact.message}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Details copied");
+    } catch {
+      toast.error("Could not copy details");
+    }
+  };
+
   const onMarkReplied = () => {
     startMarkTransition(async () => {
       const result = await markContactRepliedAction(contact.id);
@@ -76,6 +90,9 @@ export default function ContactRowActions({
       >
         <DropdownMenuItem onClick={() => setDetailsOpen(true)}>
           View contact
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={copyDetails}>
+          Copy details
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={!isUnreplied || markPending}
