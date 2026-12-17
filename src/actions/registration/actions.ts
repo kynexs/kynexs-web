@@ -1,6 +1,6 @@
 "use server";
 
-import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { revalidatePath } from "next/cache";
 import {
@@ -9,7 +9,7 @@ import {
   registrationOwnerEmail,
 } from "@/emails/registration";
 import { assertRateLimit, clientIp } from "@/lib/rate-limit";
-import { buildReceiptKey, parseReceiptKey } from "@/lib/receipt";
+import { parseReceiptKey } from "@/lib/receipt";
 import { assertCan } from "@/services/auth/permissions";
 import {
   getGamingZoneId,
@@ -27,10 +27,8 @@ import type {
   RegistrationStatus,
 } from "@/types/registration";
 import {
-  detectSlipType,
   validateIndividualRegistration,
   validateRegistration,
-  validateSlip,
 } from "@/validations/registration";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -141,36 +139,6 @@ async function sendRegistrationEmails(data: RegistrationData): Promise<void> {
     ],
     `registration/${data.registrationId}`,
   );
-}
-
-export async function uploadReceiptFile(formData: FormData): Promise<string> {
-  const ip = await clientIp();
-  await assertRateLimit("upload", ip);
-
-  const file = formData.get("file");
-  if (!(file instanceof File)) throw new Error("Upload your payment slip.");
-  const invalid = validateSlip(file);
-  if (invalid) throw new Error(invalid);
-
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const detected = detectSlipType(bytes);
-  if (!detected) throw new Error("Slip must be a JPG, PNG, WebP or PDF file.");
-
-  const id = crypto.randomUUID();
-  const key = buildReceiptKey(id, {
-    name: file.name,
-    size: file.size,
-    type: detected,
-  });
-  await s3.send(
-    new PutObjectCommand({
-      Bucket: storageBucket(),
-      Key: key,
-      Body: bytes,
-      ContentType: detected,
-    }),
-  );
-  return key;
 }
 
 export async function registerSquad(input: RegistrationInput): Promise<void> {

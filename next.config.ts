@@ -14,7 +14,7 @@ const host = storageHostname();
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@prisma/adapter-pg", "pg"],
-  // Match MAX_SLIP_BYTES (5 MB) so receipt Server Actions accept large slips.
+  // Kept for other Server Actions; slip uploads go through /api/upload.
   experimental: {
     serverActions: {
       bodySizeLimit: "5mb",
