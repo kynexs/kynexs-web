@@ -38,6 +38,8 @@ export async function getOverviewData(): Promise<OverviewData> {
     totalRegistrations,
     todayRegistrations,
     todayUnrepliedMessages,
+    playersByAreaRaw,
+    playersByAgeRaw,
     latestRegistrations,
     unrepliedContacts,
     zoneRegistrations,
@@ -54,6 +56,16 @@ export async function getOverviewData(): Promise<OverviewData> {
         status: "UNREPLIED",
         createdAt: { gte: today.gte, lte: today.lte },
       },
+    }),
+    prisma.player.groupBy({
+      by: ["area"],
+      _count: { _all: true },
+      orderBy: { _count: { area: "desc" } },
+    }),
+    prisma.player.groupBy({
+      by: ["age"],
+      _count: { _all: true },
+      orderBy: { age: "asc" },
     }),
     prisma.registration.findMany({
       orderBy: { createdAt: "desc" },
@@ -124,6 +136,22 @@ export async function getOverviewData(): Promise<OverviewData> {
     }),
   ]);
 
+  // Merge free-text area casing; keep top areas so the chart stays readable.
+  const areaCounts = new Map<string, number>();
+  for (const row of playersByAreaRaw) {
+    const label = row.area.trim() || "Unknown";
+    areaCounts.set(label, (areaCounts.get(label) ?? 0) + row._count._all);
+  }
+  const playersByArea = [...areaCounts.entries()]
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 15);
+
+  const playersByAge = playersByAgeRaw.map((row) => ({
+    label: String(row.age),
+    count: row._count._all,
+  }));
+
   return {
     stats: {
       allUsers,
@@ -131,6 +159,8 @@ export async function getOverviewData(): Promise<OverviewData> {
       todayRegistrations,
       todayUnrepliedMessages,
     },
+    playersByArea,
+    playersByAge,
     latestRegistrations: latestRegistrations.map(mapRegistration),
     unrepliedContacts: unrepliedContacts.map(
       (row): OverviewContactItem => ({

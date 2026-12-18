@@ -6,6 +6,7 @@ import DashboardPageShell from "@/components/dashboard/page-shell";
 import StatCardsSkeleton from "@/components/dashboard/stat-cards-skeleton";
 import { requireStaff } from "@/services/auth/session";
 import OverviewBentoPanels from "./features/bento-panels";
+import OverviewCharts from "./features/overview-charts";
 import OverviewSummaryCards from "./features/summary-cards";
 
 export default function OverviewPage() {
@@ -32,6 +33,10 @@ async function OverviewBody() {
 
   return (
     <>
+      <OverviewCharts
+        playersByArea={data.playersByArea}
+        playersByAge={data.playersByAge}
+      />
       <OverviewSummaryCards stats={data.stats} />
       <OverviewBentoPanels data={data} />
     </>

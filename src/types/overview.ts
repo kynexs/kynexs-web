@@ -31,8 +31,15 @@ export type OverviewUserItem = {
   createdAt: string;
 };
 
+export type OverviewChartPoint = {
+  label: string;
+  count: number;
+};
+
 export type OverviewData = {
   stats: OverviewStats;
+  playersByArea: OverviewChartPoint[];
+  playersByAge: OverviewChartPoint[];
   latestRegistrations: OverviewRegistrationItem[];
   unrepliedContacts: OverviewContactItem[];
   zoneRegistrations: OverviewRegistrationItem[];
