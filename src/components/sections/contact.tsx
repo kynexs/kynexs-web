@@ -1,6 +1,10 @@
+import Icon from "@/components/common/icon";
 import Reveal from "@/components/common/reveal";
 import Container from "@/components/layout/container";
+import { supportContact } from "@/lib/config";
 import ContactForm from "./contact-form";
+
+const whatsappHref = `https://wa.me/${supportContact.whatsapp.replace(/\D/g, "")}`;
 
 export default function Contact() {
   return (
@@ -25,8 +29,20 @@ export default function Contact() {
               </p>
             </div>
 
-            <div className="border border-white/10 bg-surface-100/80 p-5 backdrop-blur sm:p-8">
-              <ContactForm />
+            <div className="space-y-4">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-14 w-full items-center justify-center gap-2 border border-lime/40 bg-lime/10 px-5 font-heading text-base font-semibold tracking-wide text-lime uppercase transition-colors hover:bg-lime/20 hover:shadow-glow-lime"
+              >
+                Chat with WhatsApp
+                <Icon name="arrowUpRight" className="size-5" />
+              </a>
+
+              <div className="border border-white/10 bg-surface-100/80 p-5 backdrop-blur sm:p-8">
+                <ContactForm />
+              </div>
             </div>
           </div>
         </Reveal>
