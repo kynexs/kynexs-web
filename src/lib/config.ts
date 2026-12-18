@@ -8,7 +8,7 @@ export const siteConfig = {
   launchDate:
     process.env.NEXT_PUBLIC_LAUNCH_DATE ?? "2026-12-19T16:00:00+05:00",
   /** Visible MATCH DAY label (range). Keep in sync with launchDate start time. */
-  matchDayLabel: "19 - 20 December 2026 · 4:00 PM PKT",
+  matchDayLabel: "02 - 03 January 2027 · 4:00 PM PKT",
   nav: [
     { href: "/#features", id: "features", label: "What's Coming" },
     { href: "/#how", id: "how", label: "How It Works" },
