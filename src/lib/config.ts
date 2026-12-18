@@ -6,7 +6,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kynexs.com",
   // Countdown target (event start). Override with NEXT_PUBLIC_LAUNCH_DATE (ISO 8601).
   launchDate:
-    process.env.NEXT_PUBLIC_LAUNCH_DATE ?? "2026-12-19T16:00:00+05:00",
+    process.env.NEXT_PUBLIC_LAUNCH_DATE ?? "2027-01-02T16:00:00+05:00",
   /** Visible MATCH DAY label (range). Keep in sync with launchDate start time. */
   matchDayLabel: "02 - 03 January 2027 · 4:00 PM PKT",
   nav: [
