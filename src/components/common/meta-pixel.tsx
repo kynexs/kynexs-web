@@ -1,9 +1,11 @@
 import Script from "next/script";
 
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1727467002126175";
 
 export default function MetaPixel() {
-  if (!PIXEL_ID) return null;
+  if (!PIXEL_ID) {
+    return null;
+  }
 
   return (
     <>
